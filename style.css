@@ -1,0 +1,1635 @@
+/*algemeen*/
+:root {
+    --text-color: black;
+    --bg-color: #ffffff;
+    --pink: rgba(249, 224, 255, 0.86);
+    --pink-hover: #5E3B61FF;
+    --white: #FFFFFF;
+    --overlay: rgba(36, 36, 36, 0.52);
+    --yellow: #ffff00;
+    --green: #38a817;
+    --box-color: #f9f9f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    /*background: #2c8012;*/
+
+}
+
+
+body {
+    font-family: Times, Times New Roman, serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/*hier eindigd algemeen*/
+
+/*hier zie je hoe de nav bar in elkaar zit*/
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--pink);
+    padding: 15px 30px;
+    flex-wrap: wrap;
+}
+
+/* Secties */
+.left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.center {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+}
+.right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Logo */
+.logo-navbar {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    transition: transform 0.5s ease;
+}
+
+.logo-navbar:hover {
+    transform: rotate(360deg);
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li a {
+    color: var(--pink-hover);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.menu li a:hover {
+    background-color: var(--pink-hover);
+    color: var(--white);
+}
+
+/* Profiel */
+.profile-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.profile-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.popup {
+    display: none;
+    position: absolute;
+    top: 80px;
+    right: 30px;
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    width: 240px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+.popup.active {
+    display: block;
+}
+
+.popup .name {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-list li {
+    background-color: #333;
+    margin-bottom: 6px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+.menu-list li a {
+    color: var(--white);
+    padding: 10px;
+    display: block;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.menu-list li:hover {
+    background-color: var(--pink-hover);
+}
+
+/* Media query (voor mobiel/tablet) */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .left,
+    .center,
+    .right {
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .popup {
+        right: 10px;
+    }
+}
+/*hier eindigd hoe de navbar in elkaar zit*/
+
+/* hier wordt het begin img en overlay*/
+.img-overlay {
+    width: 100%;
+    height: 75vh;
+}
+
+.img-home-overlay {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.img-home-overlay .img-overlay {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--overlay);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.text-overlay {
+    color: var(--white);
+    font-size: 100px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.overlay p {
+    color: var(--pink);
+    font-size: 25px;
+    text-align: center;
+    margin-right: 350px;
+    margin-left: 350px;
+}
+
+/*hier eindigd de overlay en img*/
+
+/* dit is de body wat er in het lichaam wordt gedaan */
+
+/* de img van de homepage wordt gemaak hier*/
+
+.main-index {
+    margin-right: 150px;
+    margin-left: 150px;
+    margin-bottom: 150px;
+}
+
+.img-home {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-home img {
+    width: 500px;
+    height: 500px;
+    margin-top: 100px;
+    border-radius: 10%;
+}
+
+.home-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.main-home {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-p {
+    white-space: pre-line;
+    line-height: 1.4;
+    font-size: 17px;
+}
+
+.home-h1 {
+    font-size: 35px;
+    margin-top: 100px;
+    color: var(--pink-hover);
+}
+
+/*hier eindigd de home img en text*/
+
+/*hier wordt de balk met tekst gemaakt */
+.balk-home {
+    background-color: var(--pink);
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    height: 70px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-size: 20px;
+}
+
+.p-balk {
+    color: var(--text-color);
+}
+
+/*hier eindig de balk en text*/
+
+/*hier word de why gemak met de img*/
+.why-home {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.why-text-home {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-right: 20px;
+    text-align: left;
+}
+
+.why-img-home {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    padding-left: 20px;
+}
+
+.why-img-home img {
+    width: 100%;
+    height: auto;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+.why-h1-home {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.p-why-text-home {
+    font-size: 18px;
+    line-height: 2;
+}
+
+/* hier eindigd de img en de tekst van why*/
+
+/* Media Query for iPhone (Portrait and Landscape) */
+@media only screen and (max-width: 767px) {
+    /* Navbar adjustments */
+    .navbar {
+        padding: 10px 0;
+        font-size: 18px;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar ul li {
+        margin: 10px 0;
+    }
+
+    .navbar ul li a {
+        padding: 10px 15px;
+    }
+
+    .logo-navbar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .img-overlay {
+        height: 60vh;
+    }
+
+    .img-home-overlay .img-overlay {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+    }
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--overlay);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+    }
+    .text-overlay {
+        color: var(--white);
+        font-size: 50px;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .overlay p {
+        color: var(--pink);
+        font-size: 18px;
+        text-align: center;
+        margin-right: 20px;
+        margin-left: 20px;
+    }
+
+    /* Image and text layout */
+    .img-home img {
+        width: 100%;
+        height: auto;
+        margin-top: 50px;
+        border-radius: 10%;
+    }
+
+    .home-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .main-home {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .h1-home {
+        font-size: 25px;
+        margin-top: 50px;
+    }
+
+    .balk-home {
+        font-size: 16px;
+        height: 50px;
+    }
+
+    .why-home {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .why-text-home {
+        padding-right: 0;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .why-img-home {
+        padding-left: 0;
+        margin-bottom: 20px;
+    }
+
+    .why-img-home img {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+        border-radius: 8px;
+    }
+
+    .p-why-text-home {
+        font-size: 16px;
+    }
+}
+
+/* Media Query for iPad (Portrait) */
+@media only screen and (max-width: 1024px) and (min-width: 768px) {
+    /* Navbar adjustments */
+    .navbar {
+        padding: 15px 0;
+        font-size: 22px;
+    }
+
+    .navbar ul {
+        flex-direction: row;
+    }
+
+    .navbar ul li {
+        margin: 0 15px;
+    }
+
+    .navbar ul li a {
+        padding: 12px 18px;
+    }
+
+    .logo-navbar {
+        width: 55px;
+        height: 55px;
+    }
+
+    /* Image Overlay adjustments */
+    .img-overlay {
+        height: 70vh;
+    }
+
+    .img-home-overlay .img-overlay {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--overlay);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+    }
+
+    .text-overlay {
+        color: var(--white);
+        font-size: 70px;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .overlay p {
+        color: var(--pink);
+        font-size: 22px;
+        text-align: center;
+        margin-right: 40px;
+        margin-left: 40px;
+    }
+
+    /* Image and text layout */
+    .img-home img {
+        width: 80%;
+        height: auto;
+        margin-top: 60px;
+        border-radius: 10%;
+    }
+
+    .home-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .main-home {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .h1-home {
+        font-size: 30px;
+        margin-top: 80px;
+    }
+
+    .balk-home {
+        font-size: 18px;
+        height: 60px;
+    }
+
+    .why-home {
+        flex-direction: row;
+    }
+
+    .why-text-home {
+        padding-right: 30px;
+        text-align: left;
+    }
+
+    .why-img-home {
+        padding-left: 30px;
+    }
+
+    .why-img-home img {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    .p-why-text-home {
+        font-size: 17px;
+    }
+}
+
+/* Media Query for iPad (Landscape) */
+@media only screen and (max-width: 1366px) and (min-width: 1025px) {
+    /* Navbar adjustments */
+    .navbar {
+        padding: 20px 0;
+        font-size: 24px;
+    }
+
+    .navbar ul {
+        flex-direction: row;
+    }
+
+    .navbar ul li {
+        margin: 0 20px;
+    }
+
+    .navbar ul li a {
+        padding: 15px 20px;
+    }
+
+    .logo-navbar {
+        width: 60px;
+        height: 60px;
+    }
+
+    /* Image Overlay adjustments */
+    .img-overlay {
+        height: 75vh;
+    }
+    .img-home-overlay .img-overlay {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+    }
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--overlay);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+    }
+    .text-overlay {
+        color: var(--white);
+        font-size: 80px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .overlay p {
+        color: var(--pink);
+        font-size: 24px;
+        text-align: center;
+        margin-right: 80px;
+        margin-left: 80px;
+    }
+    .img-home img {
+        width: 70%;
+        height: auto;
+        margin-top: 100px;
+        border-radius: 10%;
+    }
+    .home-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        margin-top: 100px;
+    }
+    .main-home {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .h1-home {
+        font-size: 35px;
+        margin-top: 120px;
+    }
+    .balk-home {
+        font-size: 20px;
+        height: 70px;
+    }
+    .why-home {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .why-text-home {
+        padding-right: 50px;
+        text-align: left;
+    }
+    .why-img-home {
+        padding-left: 50px;
+    }
+
+    .why-img-home img {
+        max-width: 500px;
+        height: auto;
+        border-radius: 10px;
+    }
+
+    .p-why-text-home {
+        font-size: 18px;
+    }
+}
+
+/*PRODUCTEN: hier komt de inhoud van producten*/
+
+/*hier wodr de boxen met keuzen gemaakt*/
+
+.category-page {
+    margin: 200px;
+}
+
+.category-text {
+    color: var(--pink-hover);
+    font-size: 50px;
+    text-align: center;
+    /*margin-bottom: 90px;*/
+    box-shadow: 0 2px 10px var(--pink-hover);
+    border-radius: 10px;
+
+}
+
+.category-boxen {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.category-box {
+    max-width: 200px;
+    text-align: center;
+    transition: transform 0.3s;
+    box-shadow: 0 2px 10px var(--pink-hover);
+    border-radius: 30px;
+    padding: 20px;
+}
+
+.category-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+.category-box:hover {
+    transform: scale(1.5);
+}
+
+.category-box a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.category-text-name {
+    font-size: 25px;
+}
+
+/* hier eindigd de keuzne en de boxen*/
+
+/* ABOUT US: hier komt de about us  */
+.storys-about-us {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 20px;
+    gap: 40px;
+
+}
+
+.amina-story, .eslam-story {
+    width: 40%;
+    background-color: var(--white);
+    padding: 20px;
+    box-shadow: 0 2px 10px var(--pink-hover);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.story-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+
+.p-about-us {
+    margin-top: 20px;
+    padding-left: 100px;
+    padding-right: 100px;
+    font-size: 16px;
+    line-height: 2;
+    color: var(--text-color);
+
+}
+
+/*hier eindigd de about us*/
+
+/*CONTACT: */
+header {
+    background-color: var(--white);
+    color: var(--text-color);
+    padding: 20px;
+    text-align: center;
+}
+
+/* Contact sectie */
+.contact-info {
+    background-color: var(--white);
+    width: 50%;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--pink-hover);
+}
+
+.contact-h1, .contact-h2 {
+    font-size: 28px;
+    color: #333;
+}
+
+.contact-p {
+    font-size: 16px;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.location {
+    background-color: var(--white);
+    width: 80%;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--pink-hover);
+    text-align: center;
+}
+
+.location p {
+    font-size: 16px;
+    color: var(--white);
+}
+
+.location iframe {
+    width: 100%;
+    max-width: 600px;
+    height: 450px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/*FOOTER: hier is de footer*/
+footer {
+    background-color: var(--pink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0; /* Verwijdert eventuele padding */
+    color: var(--text-color);
+}
+
+footer .top-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    width: 100%;
+    flex-wrap: wrap;
+    padding: 20px 0; /* Verplaatst padding naar top-sectie */
+}
+
+footer .logo-footer,
+footer .footer-info,
+footer .social-media {
+    text-align: center;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+footer .logo-footer img {
+    max-width: 75px;
+    height: 75px;
+    border-radius: 20px;
+    transition: transform 0.5s ease;
+}
+
+footer .logo-footer img:hover {
+    transform: rotate(360deg);
+}
+
+footer .legal-info {
+    text-align: center;
+    width: 100%;
+    background-color: var(--pink-hover);
+    padding: 10px 0;
+    color: var(--white);
+    margin: 0;
+}
+
+footer a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: var(--white);
+    background-color: var(--pink-hover);
+    border-radius: 10px;
+    transition: all 0.5s ease;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+.detail-review-container {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.detail-page {
+    flex: 1;
+    max-width: 50%;
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px var(--pink-hover);
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Review sectie (rechterkant) */
+.review-section {
+    flex: 2;
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px var(--pink-hover);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+/* Product Card (in de detail-sectie) */
+.product-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 10px var(--pink-hover);
+    margin-bottom: 20px;
+}
+
+.product-card img {
+    max-width: 100%;
+    border-radius: 5px;
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.product-card .price {
+    font-weight: bold;
+    color: var(--green);
+    font-size: 18px;
+}
+
+/* Titel styling voor de review-sectie */
+.detail-h2 {
+    font-size: 24px;
+    color: var(--pink-hover);
+    margin-bottom: 20px;
+}
+
+.star-rating {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.star-rating input {
+    display: none;
+}
+
+.star-rating label {
+    font-size: 2rem;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.star-rating input:checked ~ label,
+.star-rating input:hover ~ label {
+    color: #e6e61c;
+}
+
+
+/* Products Card Container (in de detail-sectie) */
+.products-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-between;
+    margin: 50px;
+}
+
+/* Individual Product Card */
+.products-card {
+    border: 1px solid var(--white);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px var(--pink-hover);
+    width: calc(33.33% - 15px);
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+/* Image within the product card */
+.products-card img {
+    max-width: 50%;
+    border-radius: 5px;
+    height: 250px;
+}
+
+/* Title of the product */
+.products-card .product-text {
+    margin: 8px 0;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.products-card:hover {
+    transform: scale(1.1);
+}
+
+
+/* Style for the Back to Categories Button */
+/* Back Button Container */
+.back-button-container {
+    text-align: left;
+    margin-top: 20px;
+    padding-left: 20px;
+}
+
+/* Back Button */
+.back-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: var(--pink-hover);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 20px;
+    transition: background-color 0.3s;
+    margin-left: 20px;
+}
+
+/* Hover effect for the button */
+.back-button:hover {
+    background-color: var(--pink);
+    color: var(--pink-hover);
+
+}
+
+/*review box*/
+.review-box {
+    background-color: var(--white);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px var(--pink-hover);
+}
+
+/* Styling the review header */
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Styling the rating stars */
+.review-rating {
+    font-size: 18px;
+    color: var(--pink-hover);
+}
+
+/* Styling the content part */
+.review-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Styling the name */
+.review-header h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+
+/* Back Button */
+.btn-verzonden {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: var(--pink-hover);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 15px;
+    transition: background-color 0.3s;
+    margin-left: 15px;
+    border: none;
+    margin-bottom: 50px;
+}
+
+/* Hover effect for the button */
+.btn-verzonden:hover {
+    background-color: var(--pink);
+}
+
+
+
+.licham {
+    margin: 0;
+    padding: 0;
+    background-color: #f4ecf7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    width: 750px;
+    background-color: #fff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.left-panel {
+    background-color: #5e3b61;
+    color: white;
+    padding: 40px;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.left-panel h2 {
+    margin-bottom: 10px;
+}
+
+.left-panel p {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.left-panel .sign-in-btn {
+    background: none;
+    border: 2px solid white;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.left-panel .sign-in-btn:hover {
+    background-color: white;
+    color: #5e3b61;
+}
+
+.right-panel {
+    width: 60%;
+    padding: 40px;
+}
+
+.right-panel h2 {
+    margin-bottom: 10px;
+    color: #5e3b61;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons img {
+    width: 30px;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    padding-left: 20px;
+}
+
+input[type="submit"] {
+    background-color: #5e3b61;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #4a2e4d;
+}
+
+.back-sign-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    text-decoration: none;
+    color: #5e3b61;
+    font-weight: bold;
+}
+/*admin pagina*/
+
+.custom-navbar {
+    background-color: var(--pink-hover);
+    padding: 1rem 2rem;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brand {
+    font-size: 1.8rem;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    display: inline;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--yellow);
+}
+
+/* Zorg dat de 'Uitloggen' knop rechts staat */
+.nav-links .right {
+    margin-left: auto;
+}
+
+/* Hamburger menu (mobiel) */
+.menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    font-size: 2rem;
+    color: var(--white);
+    cursor: pointer;
+}
+
+/* Responsieve weergave */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--pink-hover);
+        margin-top: 1rem;
+    }
+
+    .nav-links li {
+        padding: 0.5rem 0;
+    }
+
+    .menu-toggle:checked + .hamburger + .nav-links {
+        display: flex;
+    }
+}
+
+
+/* Container voor kaarten */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 3rem auto;
+    max-width: 1000px;
+    flex-wrap: wrap;
+}
+
+/* Kaarten */
+.card {
+    background-color: var(--box-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px var(--overlay);
+    width: 250px;
+    text-align: center;
+    padding: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.card a {
+    display: block;
+    margin-top: 1rem;
+    text-decoration: none;
+    color: var(--pink-hover);
+    font-weight: bold;
+}
+
+.card a:hover {
+    color: var(--green);
+}
+
+
+@media (max-width: 768px) {
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 80%;
+    }
+}
+/*admin-products page*/
+.bg-licham{
+    background-color: var(--pink);
+}
+ .admin-title{
+     color: var(--pink-hover);
+     text-align: center;
+ }
+.admin-product-form-container {
+    background-color: var(--box-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 0 auto 40px
+}
+
+.admin-product-form-container h2 {
+    margin-bottom: 20px;
+    color: var(--pink-hover);
+}
+
+.admin-product-form-container input,
+.admin-product-form-container textarea,
+.admin-product-form-container select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: var(--white);
+}
+
+.admin-product-form-container input[type="submit"] {
+    background-color: var(--pink-hover);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.admin-product-form-container input[type="submit"]:hover {
+    background-color: var(--green);
+}
+
+/* Product overzicht */
+.admin-product-products-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Product kaart */
+.admin-product-card {
+    background-color: var(--white);
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    width: 250px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.admin-product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.admin-product-card strong {
+    display: block;
+    margin-top: 5px;
+    color: var(--pink-hover);
+}
+
+.admin-product-card p {
+    margin: 4px 0;
+}
+
+/* Formulieren in de kaart */
+.admin-product-card form {
+    margin-top: 10px;
+}
+
+.admin-product-card input[type="file"] {
+    margin-bottom: 10px;
+}
+
+.admin-product-card input[type="submit"] {
+    width: 100%;
+    padding: 8px;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Afbeelding bijwerken knop */
+.admin-product-update-btn {
+    background-color: var(--yellow);
+}
+
+.admin-product-update-btn:hover {
+    background-color: #e6e600;
+}
+
+/* Verwijderen knop */
+.admin-product-delete-btn {
+    background-color: #e6ccf1;
+    color: white;
+}
+
+.admin-product-delete-btn:hover {
+    background-color: darkred;
+}
+/*usera admin pag*/
+.admin-user-pro-bg{
+    background: var(--pink);
+    text-align: center;
+}
+.admin-user-title {
+    color: var(--pink-hover);
+    margin-bottom: 10px;
+}
+
+/* Tabelstijl */
+.admin-user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-user-table th,
+.admin-user-table td {
+    border: 1px solid var(--pink-hover);
+    padding: 10px;
+    text-align: left;
+}
+
+.admin-user-table thead {
+    background-color: var(--pink-hover);
+}
+
+.admin-user-table tr:hover {
+    background-color: var(--pink);
+}
+
+/* Verwijder-link */
+.profile-form-box {
+    background-color: var(--box-color);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 40px auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    color: var(--pink-hover);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/*protfile page*/
+.profile-wrapper {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--box-color);
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+.profile-title,
+.section-title {
+    text-align: center;
+    color: var(--pink-hover);
+    margin-bottom: 20px;
+}
+
+.profile-details p {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.form-container {
+    margin-top: 30px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-button {
+    background-color: var(--pink-hover);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.form-button:hover {
+    background-color: #2c8012;
+}
+
+.link-wrapper {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.login-link {
+    text-decoration: none;
+    color: var(--pink-hover);
+    font-weight: 500;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+.rede-text{
+    color: #a52929;
+}
+.green-text{
+    color: #38a817;
+}
